@@ -10,6 +10,9 @@ export const authOptions = {
       authorization: { params: { scope: 'identify guilds' } },
     }),
   ],
+  pages: {
+    signIn: '/login',
+  },
   callbacks: {
     async signIn({ account }) {
       try {
@@ -17,14 +20,8 @@ export const authOptions = {
           headers: { Authorization: `Bearer ${account.access_token}` },
         })
         const guilds = await res.json()
-        console.log('=== ОТЛАДКА ===')
-        console.log('DISCORD_GUILD_ID:', process.env.DISCORD_GUILD_ID)
-        console.log('Серверы:', guilds.map(g => ({ id: g.id, name: g.name })))
-        const ok = guilds.some(g => g.id === process.env.DISCORD_GUILD_ID)
-        console.log('Совпадение:', ok)
-        return ok
-      } catch (e) {
-        console.log('Ошибка:', e)
+        return guilds.some(g => g.id === process.env.DISCORD_GUILD_ID)
+      } catch {
         return false
       }
     },

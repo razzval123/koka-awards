@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { signIn } from 'next-auth/react'
 
 export default function LoginPage() {
   return (
@@ -23,12 +24,12 @@ export default function LoginPage() {
           Войди через Discord, чтобы предлагать кандидатов и голосовать
         </p>
 
-        <a
-          href="/api/auth/signin"
+        <button
+          onClick={() => signIn('discord', { callbackUrl: '/' })}
           className="block w-full bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold py-4 rounded-xl text-lg transition"
         >
           Войти через Discord
-        </a>
+        </button>
 
         <Link
           href="/"
