@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/pages/api/auth/[...nextauth]'
+import LogoutButton from '@/components/LogoutButton'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,7 +10,6 @@ export default async function Home() {
 
   return (
     <main className="relative min-h-screen text-white overflow-hidden">
-      {/* Фоновая картинка — затемнена фильтром */}
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
@@ -18,7 +18,6 @@ export default async function Home() {
         }}
       />
 
-      {/* Виньетка: центр чуть светлее, края почти чёрные */}
       <div
         className="absolute inset-0"
         style={{
@@ -43,10 +42,11 @@ export default async function Home() {
                 )}
                 {session.user.name}
               </span>
+              <LogoutButton />
             </>
           ) : (
             <Link
-              href="/api/auth/signin"
+              href="/login"
               className="bg-white/10 hover:bg-white/20 px-5 py-2 rounded-lg border border-white/20 text-sm"
             >
               Войти через Discord

@@ -1,8 +1,12 @@
 'use client'
 import { useState, useEffect, useMemo } from 'react'
+import { useSession, signOut } from 'next-auth/react'
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
 export default function SubmitPage() {
+  const { data: session, status } = useSession()
+  const router = useRouter()
   const [nominations, setNominations] = useState([])
   const [members, setMembers] = useState([])
   const [search, setSearch] = useState('')
@@ -11,28 +15,29 @@ export default function SubmitPage() {
   const [msg, setMsg] = useState('')
 
   useEffect(() => {
+    if (status === 'unauthenticated') router.replace('/login')
+  }, [status, router])
+
+  useEffect(() => {
     fetch('/api/nominations').then(r => r.json()).then(setNominations)
     fetch('/api/members').then(r => r.json()).then(data => {
-      if (Array.isArray(data)) {
-        setMembers(data.filter(m => m.id !== '1583203061659336706'))
-      }
+      if (Array.isArray(data)) setMembers(data.filter(m => m.id !== '1583203061659336706'))
     })
   }, [])
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
     if (!q) return members.slice(0, 50)
-    return members
-      .filter(m => m.username.toLowerCase().includes(q))
-      .slice(0, 50)
+    return members.filter(m => m.username.toLowerCase().includes(q)).slice(0, 50)
   }, [search, members])
+
+  if (status === 'loading' || status === 'unauthenticated') {
+    return <div className="p-8 text-white">Загрузка...</div>
+  }
 
   async function submit(e) {
     e.preventDefault()
-    if (!selected) {
-      setMsg('Выбери кандидата из списка')
-      return
-    }
+    if (!selected) return setMsg('Выбери кандидата из списка')
     const res = await fetch('/api/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -50,11 +55,16 @@ export default function SubmitPage() {
 
   return (
     <main className="min-h-screen bg-black text-white p-8">
-      <div className="max-w-lg mx-auto mb-4">
-        <Link href="/" className="inline-block text-gray-400 hover:text-white transition">
-          ← На главную
-        </Link>
+      <div className="max-w-lg mx-auto mb-4 flex justify-between items-center">
+        <Link href="/" className="text-gray-400 hover:text-white transition">← На главную</Link>
+        <button
+          onClick={() => signOut({ callbackUrl: '/' })}
+          className="text-sm text-gray-400 hover:text-red-400 transition"
+        >
+          Выйти
+        </button>
       </div>
+
       <form onSubmit={submit} className="max-w-lg mx-auto space-y-4">
         <h1 className="text-3xl font-black text-green-400">Предложить кандидата</h1>
 
@@ -66,9 +76,7 @@ export default function SubmitPage() {
         >
           <option value="" className="bg-black text-white">Выбери номинацию</option>
           {nominations.map(n => (
-            <option key={n.id} value={n.id} className="bg-black text-white">
-              {n.title}
-            </option>
+            <option key={n.id} value={n.id} className="bg-black text-white">{n.title}</option>
           ))}
         </select>
 
@@ -83,13 +91,7 @@ export default function SubmitPage() {
               <div className="font-bold">{selected.username}</div>
               <div className="text-xs text-gray-500">ID: {selected.id}</div>
             </div>
-            <button
-              type="button"
-              onClick={() => setSelected(null)}
-              className="text-red-400 hover:text-red-300 text-sm"
-            >
-              Сменить
-            </button>
+            <button type="button" onClick={() => setSelected(null)} className="text-red-400 text-sm">Сменить</button>
           </div>
         ) : (
           <div>
@@ -101,9 +103,7 @@ export default function SubmitPage() {
               onChange={e => setSearch(e.target.value)}
             />
             <div className="mt-2 max-h-64 overflow-y-auto rounded-lg border border-white/10">
-              {filtered.length === 0 && (
-                <div className="p-3 text-gray-500 text-sm">Никто не найден</div>
-              )}
+              {filtered.length === 0 && <div className="p-3 text-gray-500 text-sm">Никто не найден</div>}
               {filtered.map(m => (
                 <button
                   key={m.id}
@@ -132,9 +132,7 @@ export default function SubmitPage() {
           onChange={e => setForm({ ...form, situation: e.target.value })}
         />
 
-        <button className="w-full bg-green-500 text-black font-bold py-3 rounded-lg">
-          Отправить
-        </button>
+        <button className="w-full bg-green-500 text-black font-bold py-3 rounded-lg">Отправить</button>
         {msg && <p className="text-center text-green-400">{msg}</p>}
       </form>
     </main>
