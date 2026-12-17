@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id
+  username    String
+  avatar      String?
+  isModerator Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  candidates  Candidate[]
+  votes       Vote[]
+}
+
+model Nomination {
+  id          Int         @id @default(autoincrement())
+  slug        String      @unique
+  title       String
+  color       String
+  icon        String?
+  candidates  Candidate[]
+}
+
+model Candidate {
+  id               Int        @id @default(autoincrement())
+  nominationId     Int
+  nomination       Nomination @relation(fields: [nominationId], references: [id])
+  candidateName    String
+  candidateId      String?
+  candidateAvatar  String?
+  situation        String
+  submittedBy      String
+  submitter        User       @relation(fields: [submittedBy], references: [id])
+  status           String     @default("PENDING")
+  createdAt        DateTime   @default(now())
+  votes            Vote[]
+}
+
+model Vote {
+  id          Int       @id @default(autoincrement())
+  candidateId Int
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  createdAt   DateTime  @default(now())
+
+  @@unique([candidateId, userId])
+}
