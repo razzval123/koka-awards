@@ -38,7 +38,14 @@ export default async function Home() {
         <div className="flex justify-end gap-3 mb-6">
           {session ? (
             <>
-              <Link href="/admin" className="bg-purple-600/30 hover:bg-purple-600/50 px-4 py-2 rounded-lg border border-purple-500/40 text-sm">Админка</Link>
+              {session.user.id === '430347617306804235' && (
+                <Link
+                  href="/admin"
+                  className="bg-purple-600/30 hover:bg-purple-600/50 px-4 py-2 rounded-lg border border-purple-500/40 text-sm"
+                >
+                  Админка
+                </Link>
+              )}
               <span className="bg-white/10 px-4 py-2 rounded-lg border border-white/20 text-sm flex items-center gap-2">
                 {session.user.image && <img src={session.user.image} alt="" className="w-5 h-5 rounded-full" />}
                 {session.user.name}
@@ -46,7 +53,12 @@ export default async function Home() {
               <LogoutButton />
             </>
           ) : (
-            <Link href="/login" className="bg-white/10 hover:bg-white/20 px-5 py-2 rounded-lg border border-white/20 text-sm">Войти через Discord</Link>
+            <Link
+              href="/login"
+              className="bg-white/10 hover:bg-white/20 px-5 py-2 rounded-lg border border-white/20 text-sm"
+            >
+              Войти через Discord
+            </Link>
           )}
         </div>
 
@@ -59,8 +71,18 @@ export default async function Home() {
           </p>
 
           <div className="flex gap-4 justify-center">
-            <Link href="/submit" className="bg-green-500 hover:bg-green-400 text-black font-bold px-8 py-4 rounded-xl text-lg">Предложить кандидата</Link>
-            <Link href="/vote" className="bg-white/10 hover:bg-white/20 px-8 py-4 rounded-xl text-lg border border-white/20 backdrop-blur">Голосовать</Link>
+            <Link
+              href="/submit"
+              className="bg-green-500 hover:bg-green-400 text-black font-bold px-8 py-4 rounded-xl text-lg"
+            >
+              Предложить кандидата
+            </Link>
+            <Link
+              href="/vote"
+              className="bg-white/10 hover:bg-white/20 px-8 py-4 rounded-xl text-lg border border-white/20 backdrop-blur"
+            >
+              Голосовать
+            </Link>
           </div>
         </div>
       </div>

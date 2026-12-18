@@ -5,7 +5,6 @@ import { PrismaClient } from '@prisma/client'
 import { authOptions } from '@/pages/api/auth/[...nextauth]'
 import VoteButton from './VoteButton'
 import Snowfall from '@/components/Snowfall'
-import SnowDrifts from '@/components/SnowDrifts'
 
 export const dynamic = 'force-dynamic'
 
@@ -30,12 +29,13 @@ export default async function NominationPage({ params }) {
   if (!nomination) return <div className="p-8 text-white">Номинация не найдена</div>
 
   return (
-    <main className="relative min-h-screen bg-black text-white p-8 overflow-hidden">
+    <main className="relative min-h-screen bg-black text-white p-8">
       <Snowfall density={45} />
-      <SnowDrifts />
 
       <div className="relative z-30 max-w-3xl mx-auto">
-        <Link href="/vote" className="inline-block mb-6 text-gray-400 hover:text-white transition">← К голосованию</Link>
+        <Link href="/vote" className="inline-block mb-6 text-gray-400 hover:text-white transition">
+          ← К голосованию
+        </Link>
 
         <h1 className="text-4xl font-black mb-8" style={{ color: nomination.color }}>
           {nomination.icon} {nomination.title}

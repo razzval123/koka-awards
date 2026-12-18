@@ -7,7 +7,7 @@ const nominations = [
   { slug: 'rage-koka', title: 'Рейдж кока', color: '#ef4444', icon: '😡' },
   { slug: 'kokamine', title: 'Кокамайн', color: '#f59e0b', icon: '⛏️' },
   { slug: 'pod-yob-koka', title: 'Подъеб кока', color: '#8b5cf6', icon: '😏' },
-  { slug: 'ks-koka', title: 'Кс кока', color: '#06b6d4', icon: '🎯' },
+  { slug: 'ks-koka', title: 'Момент кс кока', color: '#06b6d4', icon: '🎯' },
   { slug: 'mem-koka', title: 'Мем кока', color: '#10b981', icon: '😂' },
   { slug: 'zavoz-koka', title: 'Завоз кока', color: '#3b82f6', icon: '📦' },
   { slug: 'nedopara-koka', title: 'Недопара кока', color: '#f472b6', icon: '💔' },
