@@ -4,7 +4,6 @@ import { authOptions } from '@/pages/api/auth/[...nextauth]'
 import LogoutButton from '@/components/LogoutButton'
 import Snowfall from '@/components/Snowfall'
 import SnowDrifts from '@/components/SnowDrifts'
-import HolidayDecor from '@/components/HolidayDecor'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,12 +12,19 @@ export default async function Home() {
 
   return (
     <main className="relative min-h-screen text-white overflow-hidden">
+      {/* Старый фон */}
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/bg.jpg')", filter: 'brightness(0.45) contrast(1.1)' }}
       />
+      {/* Твой новогодний PNG поверх — прозрачные места пропускают старый фон */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 bg-cover bg-center pointer-events-none"
+        style={{ backgroundImage: "url('/newyear.png')" }}
+      />
+      {/* Виньетка */}
+      <div
+        className="absolute inset-0 pointer-events-none"
         style={{
           background:
             'radial-gradient(ellipse at center, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.85) 70%, rgba(0,0,0,1) 100%)',
@@ -27,7 +33,6 @@ export default async function Home() {
 
       <Snowfall />
       <SnowDrifts />
-      <HolidayDecor page="home" />
 
       <div className="relative z-30 max-w-5xl mx-auto p-8">
         <div className="flex justify-end gap-3 mb-6">
