@@ -1,12 +1,21 @@
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { getServerSession } from 'next-auth/next'
 import { PrismaClient } from '@prisma/client'
+import { authOptions } from '@/pages/api/auth/[...nextauth]'
 import VoteButton from './VoteButton'
+import Snowfall from '@/components/Snowfall'
+import SnowDrifts from '@/components/SnowDrifts'
+import HolidayDecor from '@/components/HolidayDecor'
 
 export const dynamic = 'force-dynamic'
 
 const prisma = new PrismaClient()
 
 export default async function NominationPage({ params }) {
+  const session = await getServerSession(authOptions)
+  if (!session) redirect('/login')
+
   const { slug } = await params
   const nomination = await prisma.nomination.findUnique({
     where: { slug },
@@ -22,11 +31,13 @@ export default async function NominationPage({ params }) {
   if (!nomination) return <div className="p-8 text-white">Номинация не найдена</div>
 
   return (
-    <main className="min-h-screen bg-black text-white p-8">
-      <div className="max-w-3xl mx-auto">
-        <Link href="/vote" className="inline-block mb-6 text-gray-400 hover:text-white transition">
-          ← К голосованию
-        </Link>
+    <main className="relative min-h-screen bg-black text-white p-8 overflow-hidden">
+      <Snowfall density={45} />
+      <SnowDrifts />
+      <HolidayDecor page="vote" />
+
+      <div className="relative z-30 max-w-3xl mx-auto">
+        <Link href="/vote" className="inline-block mb-6 text-gray-400 hover:text-white transition">← К голосованию</Link>
 
         <h1 className="text-4xl font-black mb-8" style={{ color: nomination.color }}>
           {nomination.icon} {nomination.title}
@@ -42,11 +53,7 @@ export default async function NominationPage({ params }) {
               <div className="flex justify-between items-start gap-4">
                 <div className="flex gap-4 items-start">
                   {c.candidateAvatar ? (
-                    <img
-                      src={c.candidateAvatar}
-                      alt=""
-                      className="w-12 h-12 rounded-full bg-gray-800"
-                    />
+                    <img src={c.candidateAvatar} alt="" className="w-12 h-12 rounded-full bg-gray-800" />
                   ) : (
                     <div className="w-12 h-12 rounded-full bg-gray-800" />
                   )}
