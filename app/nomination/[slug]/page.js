@@ -6,7 +6,6 @@ import { authOptions } from '@/pages/api/auth/[...nextauth]'
 import VoteButton from './VoteButton'
 import Snowfall from '@/components/Snowfall'
 import SnowDrifts from '@/components/SnowDrifts'
-import HolidayDecor from '@/components/HolidayDecor'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,7 +33,6 @@ export default async function NominationPage({ params }) {
     <main className="relative min-h-screen bg-black text-white p-8 overflow-hidden">
       <Snowfall density={45} />
       <SnowDrifts />
-      <HolidayDecor page="vote" />
 
       <div className="relative z-30 max-w-3xl mx-auto">
         <Link href="/vote" className="inline-block mb-6 text-gray-400 hover:text-white transition">← К голосованию</Link>
@@ -60,6 +58,13 @@ export default async function NominationPage({ params }) {
                   <div>
                     <h3 className="text-xl font-bold">{c.candidateName}</h3>
                     <p className="text-gray-300 mt-1">{c.situation}</p>
+                    {c.situationImage && (
+                      <img
+                        src={c.situationImage}
+                        alt="Фото ситуации"
+                        className="mt-3 rounded-lg max-h-64 w-auto border border-white/10"
+                      />
+                    )}
                   </div>
                 </div>
                 <div className="text-right shrink-0">

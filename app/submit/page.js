@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Snowfall from '@/components/Snowfall'
 import SnowDrifts from '@/components/SnowDrifts'
-import HolidayDecor from '@/components/HolidayDecor'
 
 export default function SubmitPage() {
   const { status } = useSession()
@@ -15,6 +14,8 @@ export default function SubmitPage() {
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState(null)
   const [form, setForm] = useState({ nominationId: '', situation: '' })
+  const [situationImage, setSituationImage] = useState(null)
+  const [preview, setPreview] = useState(null)
   const [msg, setMsg] = useState('')
 
   useEffect(() => {
@@ -38,6 +39,35 @@ export default function SubmitPage() {
     return <div className="p-8 text-white">Загрузка...</div>
   }
 
+  function handleFile(e) {
+    const file = e.target.files[0]
+    if (!file) return
+    if (!file.type.startsWith('image/')) {
+      setMsg('Можно прикреплять только изображения')
+      return
+    }
+
+    const reader = new FileReader()
+    reader.onload = () => {
+      const img = new Image()
+      img.onload = () => {
+        // Сжимаем до max 800px по ширине и JPEG 0.7
+        const canvas = document.createElement('canvas')
+        const maxW = 800
+        const scale = Math.min(1, maxW / img.width)
+        canvas.width = img.width * scale
+        canvas.height = img.height * scale
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.7)
+        setSituationImage(dataUrl)
+        setPreview(dataUrl)
+      }
+      img.src = reader.result
+    }
+    reader.readAsDataURL(file)
+  }
+
   async function submit(e) {
     e.preventDefault()
     if (!selected) return setMsg('Выбери кандидата из списка')
@@ -50,6 +80,7 @@ export default function SubmitPage() {
         candidateId: selected.id,
         candidateAvatar: selected.avatar,
         situation: form.situation,
+        situationImage,
       }),
     })
     const data = await res.json()
@@ -60,7 +91,6 @@ export default function SubmitPage() {
     <main className="relative min-h-screen bg-black text-white p-8 overflow-hidden">
       <Snowfall density={50} />
       <SnowDrifts />
-      <HolidayDecor page="submit" />
 
       <div className="relative z-30 max-w-lg mx-auto">
         <div className="mb-4 flex justify-between items-center">
@@ -134,6 +164,30 @@ export default function SubmitPage() {
             value={form.situation}
             onChange={e => setForm({ ...form, situation: e.target.value })}
           />
+
+          <div>
+            <label className="block text-sm text-gray-400 mb-2">
+              Фото к ситуации (необязательно)
+            </label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleFile}
+              className="w-full p-2 rounded-lg bg-white/10 border border-white/20 text-sm text-gray-300 file:bg-green-500 file:text-black file:border-0 file:rounded-md file:px-3 file:py-1 file:mr-3 file:font-bold"
+            />
+            {preview && (
+              <div className="mt-3 relative">
+                <img src={preview} alt="Превью" className="rounded-lg max-h-64 w-auto" />
+                <button
+                  type="button"
+                  onClick={() => { setPreview(null); setSituationImage(null) }}
+                  className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded"
+                >
+                  Убрать
+                </button>
+              </div>
+            )}
+          </div>
 
           <button className="w-full bg-green-500 hover:bg-green-400 text-black font-bold py-3 rounded-lg">Отправить</button>
           {msg && <p className="text-center text-green-400">{msg}</p>}

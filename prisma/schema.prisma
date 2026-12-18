@@ -33,6 +33,7 @@ model Candidate {
   candidateName    String
   candidateId      String?
   candidateAvatar  String?
+  situationImage   String?
   situation        String
   submittedBy      String
   submitter        User       @relation(fields: [submittedBy], references: [id])
