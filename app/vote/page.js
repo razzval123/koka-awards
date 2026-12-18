@@ -23,7 +23,7 @@ export default async function VotePage() {
     <main className="relative min-h-screen bg-black text-white overflow-x-hidden">
       <Snowfall density={40} />
 
-      {/* Первый экран: как раньше — видна только часть номинаций, без сугробов */}
+      {/* Первый экран: 9 номинаций, без сугробов */}
       <section className="relative z-10 h-screen overflow-hidden p-8">
         <div className="max-w-5xl mx-auto">
           <Link href="/" className="inline-block mb-6 text-gray-400 hover:text-white transition">
@@ -48,13 +48,12 @@ export default async function VotePage() {
         </div>
       </section>
 
-      {/* Пасхалка: прокрути вниз до конца */}
-      <section className="relative z-10 min-h-screen flex flex-col items-center justify-center p-8">
-        <p className="text-gray-500 mb-6 text-sm uppercase tracking-widest">Пасхалка</p>
+      {/* Пасхалка: фото на всю ширину, без рамок и скруглений */}
+      <section className="relative z-10 w-full">
         <img
           src="/easter-egg.png"
-          alt="Пасхалка"
-          className="max-h-[80vh] w-auto rounded-2xl shadow-2xl border border-white/10"
+          alt=""
+          className="w-full h-auto block"
         />
       </section>
     </main>
