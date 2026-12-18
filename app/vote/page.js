@@ -23,8 +23,7 @@ export default async function VotePage() {
     <main className="relative min-h-screen bg-black text-white overflow-x-hidden">
       <Snowfall density={40} />
 
-      {/* Первый экран: 9 номинаций, без сугробов */}
-      <section className="relative z-10 h-screen overflow-hidden p-8">
+      <section className="relative z-10 p-8">
         <div className="max-w-5xl mx-auto">
           <Link href="/" className="inline-block mb-6 text-gray-400 hover:text-white transition">
             ← На главную
@@ -32,7 +31,7 @@ export default async function VotePage() {
           <h1 className="text-4xl font-black mb-8 text-green-400">Голосование</h1>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {nominations.slice(0, 9).map(n => (
+            {nominations.map(n => (
               <Link
                 key={n.id}
                 href={`/nomination/${n.slug}`}
