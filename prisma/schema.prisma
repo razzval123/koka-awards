@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -27,19 +27,16 @@ model Nomination {
 }
 
 model Candidate {
-  id               Int        @id @default(autoincrement())
-  nominationId     Int
-  nomination       Nomination @relation(fields: [nominationId], references: [id])
-  candidateName    String
-  candidateId      String?
-  candidateAvatar  String?
-  situationImage   String?
-  situation        String
-  submittedBy      String
-  submitter        User       @relation(fields: [submittedBy], references: [id])
-  status           String     @default("PENDING")
-  createdAt        DateTime   @default(now())
-  votes            Vote[]
+  id            Int        @id @default(autoincrement())
+  nominationId  Int
+  nomination    Nomination @relation(fields: [nominationId], references: [id])
+  candidateName String
+  situation     String
+  submittedBy   String
+  submitter     User       @relation(fields: [submittedBy], references: [id])
+  status        String     @default("PENDING")
+  createdAt     DateTime   @default(now())
+  votes         Vote[]
 }
 
 model Vote {
@@ -51,4 +48,20 @@ model Vote {
   createdAt   DateTime  @default(now())
 
   @@unique([candidateId, userId])
+}
+
+model Settings {
+  id            Int       @id @default(1)
+  resultsLocked Boolean   @default(false)
+  lockedAt      DateTime?
+}
+
+model AwardResult {
+  id         Int      @id @default(autoincrement())
+  place      Int
+  userId     String
+  username   String
+  avatar     String?
+  totalVotes Int
+  createdAt  DateTime @default(now())
 }

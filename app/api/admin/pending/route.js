@@ -1,6 +1,6 @@
 import { getServerSession } from 'next-auth/next'
 import { PrismaClient } from '@prisma/client'
-import { authOptions } from '@/pages/api/auth/[...nextauth]'
+import { authOptions } from '@/app/api/auth/[...nextauth]/auth'
 
 const prisma = new PrismaClient()
 const MODERATOR_IDS = ['430347617306804235']

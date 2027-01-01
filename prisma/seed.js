@@ -2,12 +2,11 @@ const { PrismaClient } = require('@prisma/client')
 const prisma = new PrismaClient()
 
 const nominations = [
-  { slug: 'frog-koka-king', title: 'Жаба кока кинг', color: '#22c55e', icon: '👑' },
   { slug: 'baba-frog-koka', title: 'Баба жаба кока', color: '#ec4899', icon: '🐸' },
   { slug: 'rage-koka', title: 'Рейдж кока', color: '#ef4444', icon: '😡' },
   { slug: 'kokamine', title: 'Кокамайн', color: '#f59e0b', icon: '⛏️' },
   { slug: 'pod-yob-koka', title: 'Подъеб кока', color: '#8b5cf6', icon: '😏' },
-  { slug: 'ks-koka', title: 'Момент кс кока', color: '#06b6d4', icon: '🎯' },
+  { slug: 'ks-koka', title: 'Кс кока', color: '#06b6d4', icon: '🎯' },
   { slug: 'mem-koka', title: 'Мем кока', color: '#10b981', icon: '😂' },
   { slug: 'zavoz-koka', title: 'Завоз кока', color: '#3b82f6', icon: '📦' },
   { slug: 'nedopara-koka', title: 'Недопара кока', color: '#f472b6', icon: '💔' },
@@ -31,7 +30,12 @@ async function main() {
       create: n,
     })
   }
-  console.log('Номинации добавлены')
+  await prisma.settings.upsert({
+    where: { id: 1 },
+    update: {},
+    create: { id: 1, resultsLocked: false },
+  })
+  console.log('Номинации и настройки добавлены')
 }
 
 main().finally(() => prisma.$disconnect())
