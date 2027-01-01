@@ -3,8 +3,8 @@ import DiscordProvider from 'next-auth/providers/discord'
 export const authOptions = {
   providers: [
     DiscordProvider({
-      clientId: process.env.1583203061659336706,
-      clientSecret: process.env.4nqa-oobQGqk_b0Qmsei-AZtglHpHzCY,
+      clientId: process.env.DISCORD_CLIENT_ID,
+      clientSecret: process.env.DISCORD_CLIENT_SECRET,
       authorization: { params: { scope: 'identify guilds' } },
     }),
   ],
