@@ -5,7 +5,6 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/auth'
 import Confetti from './Confetti'
 import Snowfall from '@/components/Snowfall'
 import SnowDrifts from '@/components/SnowDrifts'
-import HolidayDeco from '@/components/HolidayDeco'
 import LogoutButton from '@/components/LogoutButton'
 
 const prisma = new PrismaClient()
@@ -53,7 +52,6 @@ export default async function Home() {
         <div className="absolute inset-0 bg-black/70 -z-10" />
         <Snowfall />
         <SnowDrifts />
-        <HolidayDeco />
         <Confetti />
         <TopBar />
         <div className="max-w-3xl mx-auto text-center relative z-10 pt-16">
@@ -100,7 +98,6 @@ export default async function Home() {
       <div className="absolute inset-0 bg-black/60 -z-10" />
       <Snowfall />
       <SnowDrifts />
-      <HolidayDeco />
       <TopBar />
 
       <div className="max-w-5xl mx-auto w-full text-center relative z-10 pt-20">
